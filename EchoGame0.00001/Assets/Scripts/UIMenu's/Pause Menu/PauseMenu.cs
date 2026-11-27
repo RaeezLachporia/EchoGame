@@ -19,6 +19,7 @@ public class PauseMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (RebindRow.IsRebinding) return;
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (!IsPaused) Pause();
@@ -33,7 +34,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
         settingsPanel.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
